@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9ee">
+<title>A little note for Zozo ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--ink:#503943;--muted:#9b7d87;--pink:#d98fa5;--paper:#fffaf8;--rose:#f5dce4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;overflow-x:hidden;background:radial-gradient(circle at 20% 15%,#fff8f7 0,transparent 35%),linear-gradient(145deg,#f9e9ed,#f4e3e9 55%,#f8efed);color:var(--ink);font-family:'DM Sans',sans-serif;display:grid;place-items:center;padding:24px}
+body:before,body:after{content:"";position:fixed;width:260px;height:260px;border:1px solid #e9c5d1;border-radius:50%;opacity:.45;pointer-events:none}
+body:before{top:-150px;left:-100px}body:after{bottom:-170px;right:-100px}
+.wrap{width:min(100%,560px);text-align:center;position:relative;z-index:1}
+.date{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#a77f8d;margin-bottom:12px}
+h1{font:500 clamp(34px,8vw,52px)/1.12 'Playfair Display',serif;margin:0 0 12px}
+.sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 auto 34px;max-width:340px}
+.envelope-area{height:250px;display:grid;place-items:center;perspective:1000px;margin:0 auto 22px}
+.envelope{width:min(310px,82vw);height:190px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 22px #9d687522);transition:transform .35s}
+.envelope:hover{transform:translateY(-5px)}
+.env-back{position:absolute;inset:0;background:#e9b9c8;border-radius:8px}
+.letter{position:absolute;left:8%;width:84%;height:88%;bottom:5%;background:var(--paper);border-radius:5px;display:flex;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.2,.8,.2,1),z-index .1s;padding:16px}
+.letter span{font:italic 21px 'Playfair Display',serif;color:#a66f82}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f1cbd6,#e6b1c2);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 8px 8px}
+.flap{position:absolute;inset:0 0 auto;height:62%;background:#f6d9e1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .75s ease;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:55%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#c77f96;color:white;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 9px #8c536444;transition:opacity .3s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .letter{transform:translateY(-115px);z-index:3}
+.envelope.open .seal{opacity:0}
+.hint{font-size:12px;color:#a17d89;letter-spacing:.08em}
+.message{display:none;text-align:left;background:#fffaf8eF;border:1px solid #f0dce2;border-radius:16px;padding:clamp(22px,6vw,34px);box-shadow:0 16px 45px #986b7b12;margin:22px auto 0;animation:rise .8s ease both}
+.message.show{display:block}
+.message .to{font:italic 25px 'Playfair Display',serif;margin-bottom:18px;color:#a96f84}
+.message p{font-size:15px;line-height:1.95;color:#705862;margin:0 0 14px}
+.sign{font:italic 20px 'Playfair Display',serif;text-align:right;color:#a96f84;margin-top:20px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.controls{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+button{border:1px solid #e5c4cf;background:#fff8f7;color:#986579;border-radius:999px;padding:10px 16px;font:500 12px 'DM Sans';cursor:pointer}
+button:hover{background:#f8e8ed}
+.footer{margin-top:28px;font-size:11px;color:#b08e99;letter-spacing:.08em}
+.heart{position:fixed;color:#d59aad;opacity:0;pointer-events:none;animation:float 5s linear forwards}
+@keyframes float{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.65}100%{transform:translateY(-110vh) translateX(35px) scale(1.2);opacity:0}}
+@media(max-width:420px){.envelope-area{height:220px}.envelope{height:170px}.message p{font-size:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="date">12 · 12 · A day to remember</div>
+  <h1>A little note<br><em>for you</em></h1>
+  <p class="sub">Some days deserve a few words of their own.<br>This one is for you, Zozo. 🫶🏻</p>
+  <div class="envelope-area">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your letter">
+      <div class="env-back"></div>
+      <div class="letter"><span>For Zozo ♡</span></div>
+      <div class="env-front"></div><div class="flap"></div><div class="seal">♡</div>
+    </div>
+  </div>
+  <div class="hint" id="hint">TAP THE ENVELOPE TO OPEN</div>
+  <article class="message" id="message">
+    <div class="to">Dear Zozo, 🫶🏻</div>
+    <p>I just wanted to take a moment on 12/12 to tell you something that perhaps I don't say enough: I truly appreciate you.</p>
+    <p>Thank you for being exactly who you are, for the little things you do, and for the warmth you bring without even trying. Some people make ordinary moments feel a little lighter and days a little better — and you are one of those people.</p>
+    <p>I hope you never forget how much your presence can mean, how valuable you are, and how deserving you are of all the beautiful things life has to offer.</p>
+    <p>Today is just a date on the calendar, but I wanted to make it a reason to remind you that you are appreciated — more than words can properly explain.</p>
+    <div class="sign">With appreciation, always ♡</div>
+  </article>
+  <div class="controls">
+    <button id="againBtn" type="button">Read it again ↻</button>
+  </div>
+  <div class="footer">MADE JUST FOR YOU · 12/12</div>
+</main>
+<script>
+const envelope=document.getElementById('envelope'), message=document.getElementById('message'), hint=document.getElementById('hint');
+function openLetter(){if(envelope.classList.contains('open'))return;startMusic();envelope.classList.add('open');hint.textContent='A LITTLE SOMETHING FROM THE HEART';setTimeout(()=>{message.classList.add('show');message.scrollIntoView({behavior:'smooth',block:'nearest'});hearts()},650)}
+envelope.addEventListener('click',openLetter);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+document.getElementById('againBtn').addEventListener('click',()=>{message.classList.remove('show');envelope.classList.remove('open');hint.textContent='TAP THE ENVELOPE TO OPEN';window.scrollTo({top:0,behavior:'smooth'})});
+function hearts(){for(let i=0;i<12;i++){setTimeout(()=>{const h=document.createElement('span');h.className='heart';h.textContent=['♡','✧','♥'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'vw';h.style.bottom='-20px';h.style.fontSize=(12+Math.random()*14)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),5200)},i*110)}}
+// Gentle original synthesized ambient notes; starts automatically when the envelope is clicked (a user tap, so browsers allow audio).
+let audio=null, playing=false, timer=null, step=0;
+const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];
+function playNote(){if(!audio||!playing)return;const now=audio.currentTime;const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.value=notes[step%notes.length];gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(0.045,now+.12);gain.gain.exponentialRampToValueAtTime(0.0001,now+1.15);osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+1.2);step++}
+function startMusic(){if(playing)return;try{if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();playing=true;playNote();timer=setInterval(playNote,700)}catch(e){}}
+</script>
+</body>
+</html>
